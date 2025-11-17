@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💔 QUOTES V4 | DARK NEON 💀</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #0a0a0f, #181826, #1a001a, #0b0010);
+      background-size: 400% 400%;
+      animation: bgShift 12s ease infinite;
+      color: #f0f0f0;
+      overflow: hidden;
+    }
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #loginPage, #namePage {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10;
+      opacity: 1;
+      transition: opacity 0.8s ease;
+      text-align: center;
+    }
+    #loginPage.fadeOut, #namePage.fadeOut {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #titleMain {
+      font-size: 2.8rem;
+      color: #ff1e7a;
+      text-shadow: 0 0 25px #ff1e7a, 0 0 45px #9b00ff, 0 0 65px #ff00ff;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100%{text-shadow:0 0 20px #ff1e7a,0 0 40px #ff00ff;}
+      50%{text-shadow:0 0 40px #ff55a5,0 0 80px #9b00ff;}
+    }
+    #subTitle {color:#c774ff;margin-bottom:25px;}
+
+    input {
+      margin:8px;
+      padding:10px;
+      border:none;
+      border-radius:8px;
+      outline:none;
+      width:230px;
+      font-size:1rem;
+      text-align:center;
+      background:rgba(255,255,255,0.1);
+      color:#fff;
+      box-shadow:0 0 10px rgba(255,0,128,0.3);
+    }
+    button {
+      margin-top:10px;
+      padding:10px 20px;
+      border:none;
+      border-radius:8px;
+      background:linear-gradient(45deg,#ff1e7a,#9b00ff);
+      color:white;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+      box-shadow:0 0 15px rgba(255,0,128,0.5);
+    }
+    button:hover {
+      transform:scale(1.05);
+      box-shadow:0 0 30px rgba(255,0,128,0.9);
+    }
+
+    h1 {
+      font-size:2.5rem;
+      margin-top:60px;
+      text-shadow:0 0 25px #ff1e7a,0 0 60px #9b00ff;
+      text-align:center;
+      animation:glowPulse 3s ease-in-out infinite;
+    }
+    #welcome{text-align:center;font-size:1.1rem;margin-bottom:10px;color:#c774ff;}
+
+    .quote-box {
+      background:rgba(255,255,255,0.05);
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 0 25px rgba(255,0,255,0.3);
+      width:80%;
+      max-width:520px;
+      text-align:center;
+      font-size:1.3rem;
+      min-height:120px;
+      margin:20px auto;
+      backdrop-filter:blur(6px);
+      opacity:1;
+    }
+
+    .buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+    button.category{
+      background:linear-gradient(45deg,#ff1e7a,#9b00ff);
+      border:none;color:white;
+      padding:10px 20px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:all 0.3s ease;
+      box-shadow:0 0 15px rgba(255,0,255,0.4);
+    }
+    button.category:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 30px rgba(255,0,255,0.7);
+    }
+    button.category.motivasi{
+      background:linear-gradient(45deg,#ffb347,#ffcc33);
+      color:#1f1f1f;font-weight:bold;
+    }
+    #logout{
+      margin-top:25px;display:block;
+      background:linear-gradient(45deg,#ff55a5,#9b00ff);
+      color:#fff;font-weight:bold;
+      border:none;padding:8px 16px;
+      border-radius:8px;cursor:pointer;
+      transition:0.3s;
+      margin-left:auto;margin-right:auto;
+      box-shadow:0 0 15px rgba(255,0,128,0.4);
+    }
+
+    canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none;}
+    .flash{position:fixed;top:0;left:0;width:100%;height:100%;background:white;opacity:0;z-index:-1;pointer-events:none;}
+
+    .particle{
+      position:fixed;background:rgba(255,0,255,0.8);
+      border-radius:50%;width:3px;height:3px;filter:blur(1px);
+      animation:float 8s infinite linear;
+    }
+    @keyframes float{
+      0%{transform:translateY(0)scale(1);opacity:1;}
+      100%{transform:translateY(-100vh)scale(0.5);opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <div id="loginPage">
+    <div id="titleMain">💔QUOTES V4💔</div>
+    <div id="subTitle">BANGZ NEON EDITION</div>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Masuk</button>
+    <div id="wrong"></div>
+  </div>
+
+  <div id="namePage" style="display:none;">
+    <div id="titleMain">NICK ANDA</div>
+    <input type="text" id="realName" placeholder="Nama Anda" />
+    <button onclick="submitName()">Lanjut</button>
+  </div>
+
+  <canvas id="rain"></canvas>
+  <div class="flash" id="flash"></div>
+
+  <h1>💔QUOTES V4💔</h1>
+  <div id="welcome"></div>
+  <div class="quote-box" id="quote">Klik tombol di bawah untuk melihat kata-kata sad...</div>
+
+  <div class="buttons">
+    <button class="category" onclick="showQuote('madura')">Madura Sad</button>
+    <button class="category" onclick="showQuote('arabic')">Arabic Sad</button>
+    <button class="category" onclick="showQuote('Sad')">Indo Sad</button>
+    <button class="category" onclick="showQuote('jawa')">Jawa Sad</button>
+    <button class="category motivasi" onclick="showQuote('motivasi')">Motivasi 🔥</button>
+  </div>
+
+  <button id="logout" onclick="logout()">Logout</button>
+
+  <audio id="sadMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6f17d3b66b.mp3?filename=sad-piano-ambient-112199.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const USERNAME="SAD TEAM",PASSWORD="123";
+    const quotes={
+      Sad:[
+        "Aku nggak marah, cuma kecewa karena berharap ke orang yang salah.",
+        "Bilangnya cinta, tapi cuma butuh saat sepi.",
+        "Kau datang membawa cahaya, lalu pergi meninggalkan gelap.",
+        "Aku tertawa keras, biar tangisku gak kedengeran dunia.",
+        "Yang pergi gak salah, yang bertahan cuma terlalu bodoh buat percaya.",
+        "Cinta gak mati, cuma kadang salah alamat.",
+        "Aku masih di tempat yang sama, cuma bedanya sekarang aku udah gak ditunggu siapa-siapa.",
+        "Senyumku palsu, tapi sakitnya nyata.",
+        "Waktu gak nyembuhin, cuma bikin terbiasa sama sakitnya.",
+        "Kadang bukan karena gak cinta, cuma udah capek dicintai sepihak.",
+        "Aku gak butuh yang sempurna, cukup yang gak pergi pas aku hancur.",
+        "Aku gak berubah, cuma belajar siapa yang pantas aku perjuangin.",
+        "Hatiku lelah tapi aku tetap tersenyum."
+      ],
+      madura:[
+        "Oreng ta sadar, benyak ta bantu tapi tak pernah ta anggep.",
+        "Kadang sepi lebih jujur dari pada manusia.",
+        "Ta aba', tapi hatè ngangguy rasa sakit sing ta omong.",
+        "Massa lalu jhâ bisa dilupâ, cuma bisa diterima.",
+        "Senyum tak artè bahagia, kadang cuma cara ta sembunyikè luka.",
+        "Kadang diam lebih nyakitè daripada kata-kata kasar.",
+        "Benyak oreng datang waktu ta bahagia, tapi ilang pas ta butuh.",
+        "Ta belajar kuat dari orang sing paling sering nyakitè.",
+        "Sakèng nyakèp, tak bisa bedain siapa yang tulus dan siapa yang pura-pura.",
+        "Sakit e’ta benyak, tapi ta biarin karna ta biasa.",
+        "Ta nyoba tegar meskipun hati sering rapuh.",
+        "Kadang lebih nyaman sendiri daripada berharap sama orang."
+      ],
+      arabic:[
+        "الحزن لا يزول، لكنه يعلمنا الصبر — (Kesedihan tak hilang, tapi mengajarkan sabar.)",
+        "إن الله مع الصابرين — (Sesungguhnya Allah bersama orang yang sabar.)",
+        "قلبي موجوع، لكني أبتسم — (Hatiku sakit, tapi aku tersenyum.)",
+        "لا أحد يشعر بما في قلبي إلا الله — (Tak ada yang tahu isi hatiku selain Allah.)",
+        "الصمت أحيانًا هو أصدق تعبير عن الألم — (Diam kadang adalah ekspresi paling jujur dari rasa sakit.)",
+        "وحده الله يعلم كم وجعتني تلك التفاصيل الصغيرة — (Hanya Allah yang tahu betapa sakitnya hal-hal kecil itu.)",
+        "تبتسم وأنا قلبي يحترق — (Aku tersenyum sementara hatiku terbakar.)",
+        "اللهم طمأنينة في قلبي لا تزول — (Ya Allah, berikan ketenangan di hatiku yang tak pernah hilang.)",
+        "ما أصعب أن تشتاق لمن لا يشعر بك — (Betapa sulitnya merindukan seseorang yang bahkan tak sadar kamu ada.)",
+        "ربّ اجعلني أبتسم رغم الألم — (Ya Rabb, buat aku tersenyum meski dalam sakit.)",
+        "الحياة صعبة، لكن القلب أقوى — (Hidup sulit, tapi hati lebih kuat.)"
+      ],
+      jawa:[
+        "Urip iku koyo kopi, pait neng mburi ana legine.",
+        "Sing marai loro kadhang wong sing biyen nggawe seneng.",
+        "Rasane kangen, nanging ora iso ngomong.",
+        "Tresna sing sak tenane, ora butuh alasan.",
+        "Aku iso senyum, nanging ora ateges aku ora loro.",
+        "Kadhang meneng luwih nyakitke tinimbang tangis.",
+        "Ora kabeh sing lungo iku lali, mung wis ngerti wektu kanggo mundur.",
+        "Ati iki ora watu, nanging kadhang kudu koyo watu ben ora pecah.",
+        "Sing nggawe lara, kadhang sing paling dikarepke.",
+        "Nganti kapan wae, kenangan tetep dadi kenangan.",
+        "Sakjane aku ora pengin lungo, nanging ora ana alesan kanggo tetep.",
+        "Ora kabeh sing sepi iku salah, kadang sepi iku obat sing paling waras."
+      ],
+      motivasi:[
+        "Jangan takut gagal, karena dari gagal kamu belajar untuk lebih kuat.",
+        "Kamu gak harus hebat untuk memulai, tapi kamu harus memulai untuk jadi hebat.",
+        "Semakin besar mimpimu, semakin besar pula perjuanganmu.",
+        "Orang sukses bukan yang tak pernah jatuh, tapi yang selalu bangkit setiap kali terjatuh.",
+        "Hidup memang keras, tapi kamu lebih keras.",
+        "Kalau kamu capek, istirahat boleh, tapi jangan menyerah.",
+        "Percaya sama proses, hasil akan datang di waktu yang tepat.",
+        "Kegagalan hanyalah tanda bahwa kamu sedang berusaha.",
+        "Tidak ada yang instan, bahkan mie saja perlu dimasak dulu.",
+        "Jangan bandingkan dirimu dengan orang lain, bandingkan dirimu hari ini dengan dirimu kemarin.",
+        "Hidup itu pilihan, tetap di bawah atau berjuang untuk naik.",
+        "Kalau orang lain bisa, kenapa kamu enggak?",
+        "Setiap luka yang kamu punya, akan jadi bukti bahwa kamu pernah berjuang.",
+        "Pelan-pelan gak apa-apa, yang penting jangan berhenti.",
+        "Kamu pantas untuk bahagia, tapi kamu juga harus berani memperjuangkannya."
+      ]
+    };
+
+    function login(){let u=document.getElementById("username").value.trim(),p=document.getElementById("password").value.trim();if(u===USERNAME&&p===PASSWORD){document.getElementById("loginPage").classList.add("fadeOut");setTimeout(()=>{document.getElementById("loginPage").style.display="none";document.getElementById("namePage").style.display="flex"},800)}else document.getElementById("wrong").textContent="❌ Username atau password salah!"}
+    function submitName(){let n=document.getElementById("realName").value.trim();if(n==="")return alert("Tolong masukkan nama anda!");document.getElementById("namePage").classList.add("fadeOut");setTimeout(()=>{document.getElementById("namePage").style.display="none";document.getElementById("welcome").textContent=`Selamat datang, ${n} 💔`;},800)}
+    function logout(){location.reload();}
+    const quoteBox=document.getElementById("quote"),music=document.getElementById("sadMusic");let typingTimeout;
+    function typeEffect(t){quoteBox.textContent="";let i=0;clearTimeout(typingTimeout);(function e(){if(i<t.length){quoteBox.textContent+=t.charAt(i++);typingTimeout=setTimeout(e,40)}})();}
+    function showQuote(t){const arr=quotes[t];const r=arr[Math.floor(Math.random()*arr.length)];clearTimeout(typingTimeout);quoteBox.style.opacity=0;setTimeout(()=>{typeEffect(r);quoteBox.style.opacity=1;},50);if(music.paused)music.play().catch(()=>{});}
+    const canvas=document.getElementById("rain"),ctx=canvas.getContext("2d");let w=window.innerWidth,h=window.innerHeight;canvas.width=w;canvas.height=h;window.addEventListener("resize",()=>{w=window.innerWidth;h=window.innerHeight;canvas.width=w;canvas.height=h});
+    const drops=[];for(let i=0;i<150;i++)drops.push({x:Math.random()*w,y:Math.random()*h,l:Math.random()*20+10,s:Math.random()*4+2});
+    function drawRain(){ctx.clearRect(0,0,w,h);ctx.strokeStyle="rgba(173,216,230,0.5)";ctx.lineWidth=1.2;ctx.lineCap="round";for(let d of drops){ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x,d.y+d.l);ctx.stroke();d.y+=d.s;if(d.y>h){d.y=-20;d.x=Math.random()*w}}requestAnimationFrame(drawRain)}drawRain();
+    const flash=document.getElementById("flash");function lightning(){flash.style.opacity=Math.random()*0.8;setTimeout(()=>flash.style.opacity=0,100+Math.random()*200);setTimeout(lightning,4000+Math.random()*8000)}lightning();
+    for(let i=0;i<30;i++){const p=document.createElement("div");p.classList.add("particle");p.style.left=Math.random()*100+"%";p.style.bottom=Math.random()*50+"px";p.style.animationDelay=Math.random()*10+"s";document.body.appendChild(p);}
+  </script>
+</body>
+</html>
